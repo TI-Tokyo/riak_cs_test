@@ -88,7 +88,7 @@ upload(UserConfig, multipart_copy, B, DstK, SrcK) ->
 
 send_ssl_request(Config, Payload) ->
     {Host, Port} = get_config_target_address(Config),
-    {ok, Sock} = ssl:connect(Host, Port, [{active, false}, binary]),
+    {ok, Sock} = ssl:connect(Host, Port, [{verify, verify_none}, {active, false}, binary]),
     logger:info("sending HTTPS request: ~s", [Payload]),
     ok = ssl:send(Sock, Payload),
     {ok, Data} = ssl:recv(Sock, 0),

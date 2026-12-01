@@ -50,10 +50,12 @@
 
 -behaviour(gen_fsm).
 
--compile({nowarn_deprecated_function, 
-            [{gen_fsm, start_link, 3},
-                {gen_fsm, sync_send_event, 2},
-                {gen_fsm, reply, 2}]}).
+-compile([{nowarn_deprecated_function,
+           [{gen_fsm, start_link, 3},
+            {gen_fsm, sync_send_event, 2},
+            {gen_fsm, reply, 2}]},
+          nowarn_deprecated_callback
+         ]).
 
 %% API
 -export([start_link/1,
